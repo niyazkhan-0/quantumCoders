@@ -1,65 +1,123 @@
-import Image from "next/image";
+import Link from "next/link";
+import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import FeatureCard from "@/components/featurecard/Featurecard";
+import Navbar from "@/components/Navbar";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen flex flex-col">
+
+      {/* Navbar */}
+      <Navbar />
+
+      {/* Hero */}
+      <section className="flex flex-1 flex-col items-center justify-center text-center px-6 py-20">
+        <h2 className="text-4xl md:text-5xl font-bold max-w-3xl leading-tight">
+          Scalable Crowdsourced Multi-Language Speech & Text Data Platform
+        </h2>
+
+        <p className="mt-6 text-lg text-gray-600 max-w-2xl">
+          Contribute real-life communication data, validate peer submissions,
+          and build high-quality multilingual datasets for AI systems.
+        </p>
+
+        <div className="mt-8 flex gap-4 items-center">
+
+          {/* When User is NOT Logged In */}
+          <SignedOut>
+            <Link
+              href="/sign-up"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg hover:bg-blue-700 transition"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Start Contributing
+            </Link>
+
+            <Link
+              href="/sign-in"
+              className="border border-gray-300 px-6 py-3 rounded-lg text-lg hover:bg-gray-100 transition"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Login
+            </Link>
+          </SignedOut>
+
+          {/* When User IS Logged In */}
+          <SignedIn>
+            <Link
+              href="/contribute"
+              className="bg-gray-800 text-white border border-gray-300 
+             px-6 py-3 rounded-lg text-lg 
+             hover:bg-white hover:text-black 
+             transition hover:cursor-pointer"
+            >
+              Contribute Data
+            </Link>
+
+            <Link
+              href="/review"
+              className="bg-gray-800 text-white border border-gray-300 
+             px-6 py-3 rounded-lg text-lg 
+             hover:bg-white hover:text-black 
+             transition hover:cursor-pointer"
+            >
+              Review Submissions
+            </Link>
+
+            <Link
+              href="/my-contributions"
+              className="bg-gray-800 text-white border border-gray-300 
+             px-6 py-3 rounded-lg text-lg 
+             hover:bg-white hover:text-black 
+             transition hover:cursor-pointer"
+            >
+              My Contributions
+            </Link>
+    
+
+
+          </SignedIn>
+
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features */}
+      <section className="bg-gray-100 py-16 px-8">
+        <h3 className="text-3xl font-bold text-center mb-12 text-black">
+          Platform Features
+        </h3>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <FeatureCard
+            title="Sentence Collection"
+            description="Submit multilingual sentences representing real-world communication."
+          />
+          <FeatureCard
+            title="Translation"
+            description="Contribute accurate translations across languages."
+          />
+          <FeatureCard
+            title="Sentiment & Emotion Annotation"
+            description="Label emotional tone for AI training."
+          />
+          <FeatureCard
+            title="POS / NER Tagging"
+            description="Perform structured linguistic annotation."
+          />
+          <FeatureCard
+            title="Speech-to-Text Collection"
+            description="Upload spoken language samples with transcripts."
+          />
+          <FeatureCard
+            title="Peer Review"
+            description="Validate and improve dataset quality collaboratively."
+          />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white text-center py-6 text-sm text-gray-500">
+        © 2026 LinguaCollect • Crowdsourced AI Data Platform
+      </footer>
+    </main>
   );
 }
